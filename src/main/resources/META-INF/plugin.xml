@@ -1,0 +1,30 @@
+<idea-plugin>
+    <id>com.cryptotoolbox.idea</id>
+    <name>Crypto Toolbox</name>
+    <vendor>Crypto Toolbox</vendor>
+
+    <description><![CDATA[Crypto Toolbox is a fast, convenient and secure local encryption and decryption toolbox for IntelliJ IDEA. It supports AES, DES, 3DES, RSA, SM2, SM3, SM4, MD5, SHA-1, SHA-256, HMAC, Base64 and URL encode/decode. All operations run locally without any network requests.
+<p>常用加解密工具，快速、便捷、安全：支持 AES、DES、3DES、RSA、SM2、SM3、SM4、MD5、SHA-1、SHA-256，以及 HMAC、Base64、URL 编解码；所有运算均在本机完成。</p>]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.CryptoBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Crypto Toolbox"
+                    anchor="right"
+                    canCloseContents="false"
+                    icon="/icons/crypto-toolbox-13.svg"
+                    factoryClass="com.cryptotoolbox.idea.ui.CryptoToolboxToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="CryptoToolbox.Open"
+                class="com.cryptotoolbox.idea.ui.OpenCryptoToolboxAction"
+                text="Crypto Toolbox"
+                icon="/icons/crypto-toolbox-13.svg"
+                description="打开常用加解密工具窗口">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
